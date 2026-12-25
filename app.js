@@ -1,8 +1,11 @@
 /* Penggerak website: tampilan, animasi scroll, pop-up. Isi website ada di content.js. */
-{
+/* Bila browser mencampur file lama dan baru, ambil ulang semuanya satu kali lalu muat ulang. */
+const pulihkan=e=>{console.error(e);let boleh=0;try{boleh=!sessionStorage.getItem('muat-ulang');sessionStorage.setItem('muat-ulang','1')}catch{}
+if(boleh)Promise.all([...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(f=>fetch(f.src||f.href,{cache:'reload'}).catch(()=>0))).then(()=>location.reload());
+else document.querySelector('#main').insertAdjacentHTML('beforeend','<p class="pad sum">This page could not load. Please refresh in a few minutes.<br>Pemilik website: periksa koma atau tanda petik pada baris yang terakhir diubah di content.js.</p>')};
+const mulai=()=>{
 const C=window.ISI,$=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
-if(!C)$('#main').insertAdjacentHTML('beforeend','<p class="pad">content.js belum terbaca. Periksa koma atau tanda petik pada baris yang terakhir diubah.</p>');
-else{
+if(!C||!C.produk?.katalog||!C.pengalaman||!C.angka?.[0]?.[3])throw Error('content.js belum lengkap atau versi lama');
 const X=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');let L=0;
 const t=a=>X(Array.isArray(a)?a[L]??a[0]:a??''),U=k=>t(C.tombol[k]);
 const im=(f,alt='',lazy=1)=>`<img src="img/${X(f)}" alt="${alt}"${lazy?' loading="lazy" decoding="async"':''}>`;
@@ -91,4 +94,6 @@ const c=e.target.closest('#copy');if(c){try{await navigator.clipboard.writeText(
 const set=n=>{const y=scrollY;L=n;try{localStorage.setItem('lang',n)}catch{}draw();scrollTo({top:y,behavior:'instant'})};$('#en').onclick=()=>set(0);$('#id').onclick=()=>set(1);
 L=/^id/i.test(navigator.language)?1:0;try{L=+(localStorage.getItem('lang')??L)}catch{}draw();mode();
 const jump=()=>{const x=decodeURIComponent(location.hash.slice(1));if(x.startsWith('produk-')){pick(x.slice(7));$('#catalog').scrollIntoView({behavior:'instant'})}else if(x)document.getElementById(x)?.scrollIntoView({behavior:'instant'})};jump();addEventListener('hashchange',()=>{if(location.hash.startsWith('#produk-'))jump()});
-}}
+try{sessionStorage.removeItem('muat-ulang')}catch{}
+};
+try{mulai()}catch(e){pulihkan(e)}
