@@ -53,8 +53,12 @@ window.ISI = {
     nama: "Sadewa Praditya Rahman",
     kalimat: ["Industrial engineering student. I design machines and sell equipment for heavy vehicle workshops.",
               "Mahasiswa Teknik Industri. Merancang mesin dan menjual peralatan untuk bengkel alat berat."],
-    sekarang: ["Now: Plan & DT Intern at PT RMK Energy Tbk, Jakarta",
-               "Saat ini: Plan & DT Intern di PT RMK Energy Tbk, Jakarta"],
+    sekarang: {
+      label: ["Now", "Saat ini"],
+      posisi: "Maintenance Planner & Dump Truck Intern",
+      tempat: ["Plant and Civil Department, PT RMK Energy Tbk, Jakarta", "Departemen Plant and Civil, PT RMK Energy Tbk, Jakarta"]
+    },
+    gulir: ["Scroll to see my work", "Gulir untuk melihat karya saya"],
     foto: "hero.webp",
     besar: [["From drawing", "Dari gambar"], ["to working machine", "menjadi mesin"]]
   },
@@ -254,10 +258,10 @@ window.ISI = {
   pengalaman: [
     { tahun: "2026",
       waktu: ["Dec 2026 – Present", "Des 2026 – Sekarang"],
-      posisi: "Plan & DT Intern",
-      tempat: ["PT RMK Energy Tbk, West Jakarta", "PT RMK Energy Tbk, Jakarta Barat"],
+      posisi: "Maintenance Planner & Dump Truck Intern",
+      tempat: ["Plant and Civil Department, PT RMK Energy Tbk, West Jakarta", "Departemen Plant and Civil, PT RMK Energy Tbk, Jakarta Barat"],
       foto: [["wisma-rmk.webp", ["Wisma RMK, head office", "Wisma RMK, kantor pusat"]]],
-      poin: [["Studying the coal logistics flow.", "Mempelajari alur logistik batu bara."],
+      poin: [["Learning maintenance planning for dump trucks.", "Mempelajari perencanaan pemeliharaan dump truck."],
              ["Helping collect and process operational data.", "Membantu pengumpulan dan pengolahan data operasional."],
              ["Helping prepare reports and documentation.", "Membantu penyusunan laporan dan dokumentasi."]] },
     { tahun: "2026",
