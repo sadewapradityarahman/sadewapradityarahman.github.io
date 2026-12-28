@@ -22,7 +22,8 @@ header b{font:700 21px "Barlow Semi Condensed",sans-serif;margin-right:auto;whit
 header nav{display:flex;gap:inherit}header a{text-decoration:none;font-weight:500;min-height:44px;display:inline-flex;align-items:center}header a:hover{color:var(--blue)}
 .mb{border:0;background:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center;gap:9px;padding:0}.mb::before{content:"";width:20px;height:12px;border-block:2px solid;box-shadow:inset 0 -3px #fff,inset 0 -5px}.mb:hover{color:var(--blue)}header a.now{color:var(--blue);box-shadow:inset 0 -3px var(--blue)}
 .lang{display:flex;border:1px solid var(--line);border-radius:22px;overflow:hidden}.lang button{border:0;background:none;font:600 15px Barlow,sans-serif;width:44px;height:42px}.lang [aria-pressed=true]{background:var(--blue);color:#fff}
-@media(max-width:860px){header nav{display:none}}
+header nav.hb{gap:8px}header .hb a{border:2px solid var(--blue);border-radius:22px;padding:0 17px;font-weight:600;font-size:16px;color:var(--blue);transition:background .2s,color .2s}header .hb a:hover,header .hb a.now{background:var(--blue);color:#fff;box-shadow:none}
+.mq{display:none}@media(max-width:1060px){header .tl{display:none}}@media(max-width:720px){header .hb{display:none!important}#menu .mq{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:16px 0 8px}#menu .mq a{display:inline-flex;padding:0 18px;min-height:44px;color:var(--blue)}#menu .mq a:hover{color:#fff}}
 /* Titik navigasi di sisi kanan dan menu */
 .rail{position:fixed;z-index:8;right:14px;top:calc(50% + 32px);transform:translateY(-50%);display:flex;flex-direction:column;background:#fff;border-radius:18px;padding:6px 0;box-shadow:0 2px 10px rgb(6 47 94/.22)}
 .rail a{position:relative;width:32px;height:28px;display:grid;place-items:center;text-decoration:none}.rail a::before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid var(--blue)}.rail .now::before{background:var(--blue);height:18px;border-radius:6px}
@@ -45,7 +46,6 @@ header nav{display:flex;gap:inherit}header a{text-decoration:none;font-weight:50
 #top .grow img{object-position:47% 27%}#top .grow::after{background:linear-gradient(90deg,rgb(6 47 94/.86),rgb(6 47 94/.12) 42%,rgb(6 47 94/.12) 58%,rgb(6 47 94/.86))}
 .hi{height:100%;width:52vw;padding:0 4vw 0 var(--g);display:flex;flex-direction:column;justify-content:center;gap:22px;opacity:calc(1 - var(--e,0)*1.8)}
 h1{font-size:clamp(46px,6.6vw,98px);line-height:.92}.hi .i{font-size:clamp(20px,1.9vw,26px);line-height:1.3;max-width:26ch}.hi .n{border-top:1px solid var(--line);padding-top:18px;max-width:430px}.n small{display:block;font-size:15px;font-weight:600;color:var(--blue)}.n b{display:block;font-size:clamp(18px,1.5vw,21px);font-weight:600;line-height:1.25;margin:2px 0}.n span{display:block;font-size:16px;line-height:1.4;color:var(--soft)}
-.cue{display:flex;align-items:center;gap:14px;font-weight:500;color:var(--blue)}.cue::before{content:"";width:2px;height:44px;background:linear-gradient(var(--blue),var(--blue)) 0 0/2px 18px no-repeat var(--line);animation:cue 1.8s cubic-bezier(.6,0,.3,1) infinite}@keyframes cue{to{background-position:0 44px}}
 .over .big{position:absolute;font-size:clamp(40px,6vw,88px);top:50%;max-width:min(27vw,470px)}.over .big:first-child{left:var(--g);transform:translate(calc((1 - var(--o))*-60px),-50%)}.over .big:last-child{right:var(--g);text-align:right;transform:translate(calc((1 - var(--o))*60px),-50%)}
 .num{display:flex;gap:clamp(8px,1vw,14px);padding:10px var(--g);height:clamp(300px,52vh,440px)}.num a{position:relative;flex:1 1 0;overflow:hidden;border-radius:20px;color:#fff;text-decoration:none;background:var(--deep);isolation:isolate}
 .num img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}.num a:hover img{transform:scale(1.07)}.num a::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgb(6 47 94/.12) 20%,rgb(6 47 94/.93) 82%)}
@@ -144,7 +144,7 @@ dialog[open]{animation:pop .32s cubic-bezier(.2,.8,.2,1)}dialog::backdrop{backgr
 @media(max-width:1180px){.yr ol{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1020px){.kt{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:20px}.tb{flex-direction:row;overflow-x:auto;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);gap:8px}.tb button{flex:none;border:2px solid var(--line);border-radius:22px;font-size:16px;padding:9px 16px}.tb [aria-selected=true]{background:var(--blue);color:#fff;border-color:var(--blue)}}
 @media(max-width:820px){
-.hi,.buka .hi{width:auto;height:auto;padding:26px var(--g) 0;gap:14px}.buka .hi{gap:0}#top{--l:var(--g);--t:max(calc(var(--stage) - 44vh),410px);--bb:18px}.cue{display:none}.hi .n{padding-top:12px}.buka{--l:var(--g);--t:max(calc(var(--stage) - 46vh),330px);--bb:24px}
+.hi,.buka .hi{width:auto;height:auto;padding:26px var(--g) 0;gap:14px}.buka .hi{gap:0}#top{--l:var(--g);--t:max(calc(var(--stage) - 44vh),410px);--bb:18px}.hi .n{padding-top:12px}.buka{--l:var(--g);--t:max(calc(var(--stage) - 46vh),330px);--bb:24px}
 #top .grow img{object-position:47% 40%}#top .grow::after{background:linear-gradient(180deg,rgb(6 47 94/.05) 45%,rgb(6 47 94/.92))}
 .over .big{max-width:none;font-size:clamp(42px,12.5vw,76px)}#top .over .big{text-align:left}#top .over{display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--g) 6vh}#top .over .big{position:static}#top .over .big:first-child{transform:translateX(calc((1 - var(--o))*-50px))}#top .over .big:last-child{transform:translateX(calc((1 - var(--o))*50px))}
 .ubah .st,.tangki .st{display:flex;flex-direction:column;align-items:stretch;gap:16px;padding-block:22px 18px}
@@ -161,4 +161,4 @@ dialog[open]{animation:pop .32s cubic-bezier(.2,.8,.2,1)}dialog::backdrop{backgr
 /* Layar pendek dan HP kecil */
 @media(max-width:560px){#top h1{font-size:40px}#top .hi{gap:10px;padding-top:20px}#top .hi .i{font-size:18px;max-width:34ch}#top{--t:max(calc(var(--stage) - 50vh),350px)}.hi .n b{font-size:17px}.hi .n span{font-size:15px}}
 @media(max-width:350px){header b{font-size:17px}header{gap:10px}#top h1{font-size:34px}#top .hi .i{font-size:17px}}
-@media(min-width:821px) and (max-height:700px){#top h1{font-size:clamp(44px,5.4vw,72px)}#top .hi{gap:16px}.cue::before{height:30px}}
+@media(min-width:821px) and (max-height:700px){#top h1{font-size:clamp(44px,5.4vw,72px)}#top .hi{gap:16px}}

@@ -58,7 +58,6 @@ window.ISI = {
       posisi: "Maintenance Planner & Dump Truck Intern",
       tempat: ["Plant and Civil Department, PT RMK Energy Tbk, Jakarta", "Departemen Plant and Civil, PT RMK Energy Tbk, Jakarta"]
     },
-    gulir: ["Scroll to see my work", "Gulir untuk melihat karya saya"],
     foto: "hero.webp",
     besar: [["From drawing", "Dari gambar"], ["to working machine", "menjadi mesin"]]
   },
